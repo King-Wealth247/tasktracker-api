@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PYTHON="python3.12"
+PYTHON="python3"
 RUN_APP="false"
 
 # Log messages with timestamps
