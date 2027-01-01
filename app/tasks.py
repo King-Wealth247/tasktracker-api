@@ -2,15 +2,18 @@
 ,→ TPs)."""
 
 from itertools import count
-from flask import Blueprint, jsonify, request, abort
+
+from flask import Blueprint, abort, jsonify, request
 
 bp = Blueprint("tasks", __name__, url_prefix="/tasks")
 _tasks: dict[int, dict] = {}
 _ids = count(1)
 
+
 @bp.get("")
 def list_tasks():
     return jsonify(list(_tasks.values()))
+
 
 @bp.post("")
 def create_task():
@@ -22,8 +25,16 @@ def create_task():
     _tasks[task["id"]] = task
     return jsonify(task), 201
 
+
 @bp.patch("/<int:task_id>/complete")
 def complete_task(task_id: int):
     task = _tasks.get(task_id) or abort(404)
     task["done"] = True
     return jsonify(task)
+
+
+@bp.delete("/<int:task_id>")
+def delete_task(task_id: int):
+    if _tasks.pop(task_id, None) is None:
+        abort(404, description=f"task {task_id} not found")
+    return "", 204
