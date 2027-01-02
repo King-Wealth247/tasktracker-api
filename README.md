@@ -73,3 +73,14 @@ Contributions are welcome. Please keep changes focused, test them locally, and s
 ## License
 
 No license has been specified for this project yet.
+
+
+## API
+
+| Method | Path                   | Description                      |
+|--------|------------------------|----------------------------------|
+| GET    | `/health`              | status and version               |
+| GET    | `/tasks`               | list all tasks                   |
+| POST   | `/tasks`               | create a task (`{"title": ...}`) |
+| PATCH  | `/tasks/<id>/complete` | mark a task as done              |
+| DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
